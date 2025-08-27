@@ -1,7 +1,15 @@
+import os
+from os.path import join, dirname
+from turtle import dot
+from dotenv import load_dotenv
+
 from pydantic_settings import BaseSettings
 
+
+dotenv_path = join(dirname(__file__), ".env")
+load_dotenv(dotenv_path)
 class Settings(BaseSettings):
-    SECRET_KEY : str = "1c23edcf593c80633d8cac782a0b852c7a47a5cd6ce75413209d97589302d65a"
+    SECRET_KEY : str = os.environ.get("SECRET_KEY", "")
     ALGORITHM : str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES : int = 60
 
