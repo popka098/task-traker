@@ -1,9 +1,10 @@
 from fastapi import APIRouter, Depends, HTTPException
 
 from sqlmodel import Session, select
-from database import get_session
+from db.database import get_session
 
-from models.user import User, UserCreate, UserUpdate, UserRead
+from models.user import User
+from schemas.user import UserCreate, UserUpdate, UserRead
 
 from typing import Annotated
 

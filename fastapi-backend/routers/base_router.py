@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 
 from sqlmodel import Session
-from database import get_session
+from db.database import get_session
 
 from typing import Annotated
 

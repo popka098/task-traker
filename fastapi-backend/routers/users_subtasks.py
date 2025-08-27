@@ -1,10 +1,11 @@
 from fastapi import APIRouter, Depends, HTTPException
 
 from sqlmodel import Session, select
-from database import get_session
+from db.database import get_session
 
 from models.user import User
-from models.subtask import SubTask, SubTaskRead, SubTaskCreate
+from models.subtask import SubTask
+from schemas.subtask import SubTaskRead
 from models.global_task import GlobalTask
 from models.many_to_many_links.subtask_user_link import SubTaskUserLink
 from models.many_to_many_links.global_task_user_link import GlobalTaskUserLink

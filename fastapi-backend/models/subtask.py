@@ -12,22 +12,12 @@ class SubTask(Task, table=True):
         resp (User): ответственный за задачу пользователь.
     """
     # N:M with User
-    workers : List["User"] = Relationship(
+    workers : List["User"] = Relationship( # type: ignore
         back_populates="subtasks",
         link_model=SubTaskUserLink,
     )
 
     # 1:N with GlobalTask
     global_task_id : int | None = Field(default=None, foreign_key="globaltask.id")
-    global_task: "GlobalTask" = Relationship(back_populates="subtasks")
+    global_task: "GlobalTask" = Relationship(back_populates="subtasks") # type: ignore
 
-class SubTaskUpdate(SQLModel):
-    name : str = Field(min_length=3, max_length=255, index=True)
-    desc : str = Field(max_length=2048)
-
-class SubTaskCreate(SubTaskUpdate):
-    global_task_id : int | None = Field(default=None, foreign_key="globaltask.id")
-
-class SubTaskRead(SubTaskCreate):
-    id : int
-    is_completed : bool

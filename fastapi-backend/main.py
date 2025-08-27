@@ -1,7 +1,7 @@
 from typing import Annotated
 from contextlib import asynccontextmanager
 
-from database import init_db, close_db, get_session
+from db.database import init_db, close_db, get_session
 from sqlmodel import Session
 
 import uvicorn
@@ -9,7 +9,7 @@ from fastapi import FastAPI, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from routers.main_router import api_router
-from tags_metadata import tags_metadata
+from core.tags_metadata import tags_metadata
 
 
 @asynccontextmanager
