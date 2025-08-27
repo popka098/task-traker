@@ -30,9 +30,11 @@ class User(BaseModel, table=True):
         unique=True,
         index=True
     )
+    hashed_password : str
     email : EmailStr = Field(unique=True)
     is_staff : bool = Field(default=False)
     is_admin : bool = Field(default=False)
+    is_active : bool = Field(default=True)
 
     # N:1 with GlobalTask
     global_resp : List["GlobalTask"] = Relationship(back_populates="resp") # type: ignore
