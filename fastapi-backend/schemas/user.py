@@ -25,6 +25,10 @@ class UserRead(UserCreate):
     is_active : bool
 
 class UserLogin(SQLModel):
-    username : str
+    username : str = Field(
+        min_length=3,
+        max_length=255,
+        unique=True
+    )
     password : str
 
