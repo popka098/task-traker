@@ -1,5 +1,9 @@
 tags_metadata = [
     {
+        "name": "Auth",
+        "description": ""
+    },
+    {
         "name": "Users",
         "description": "Endpoints *only* with Users",
     },
