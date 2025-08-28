@@ -1,6 +1,7 @@
 import select
 from fastapi import APIRouter, Depends, HTTPException
 
+from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from sqlmodel import Session, select
 from db.database import get_session
 from models.user import User
@@ -33,11 +34,13 @@ def register(user: UserCreate, session: SessionDep) -> UserRead:
     return new_user
 
 @router.post("/login")
-def login(user: UserLogin, session: SessionDep) -> dict:
+def login(session: SessionDep,
+        form_data: OAuth2PasswordRequestForm = Depends()
+) -> dict:
     db_user = session.exec(
-        select(User).where(User.username == user.username)
+        select(User).where(User.username == form_data.username)
     ).first()
-    if not db_user or not verify_password(user.password, db_user.hashed_password):
+    if not db_user or not verify_password(form_data.password, db_user.hashed_password):
         raise HTTPException(401, detail="Invalid credentials")
 
     token = create_access_token(

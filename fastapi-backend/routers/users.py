@@ -17,6 +17,23 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="api/auth/login")
 router = APIRouter(prefix="/api/users", tags=["Users"])
 
 
+def get_current_user(session: SessionDep, token: str = Depends(oauth2_scheme)) -> User:
+    try:
+        payload = decode_access_token(token)
+        user_id: int = int(payload.get("sub"))
+    except JWTError:
+        raise HTTPException(status_code=401, detail="Invalid token")
+
+    user = session.get(User, user_id)
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    return user
+
+@router.get("/me", response_model=UserRead)
+def read_me(current_user: User = Depends(get_current_user)) -> UserRead:
+    return UserRead.model_validate(current_user)
+
+
 @router.get("/", response_model=list[UserRead])
 def read_users(session: SessionDep) -> list[UserRead]:
     users = session.exec(select(User)).all()
@@ -62,19 +79,3 @@ def read_user_by_username(username: str, session: SessionDep) -> UserRead:
         raise HTTPException(status_code=404, detail="User not found")
 
     return user
-
-def get_current_user(session: SessionDep, token: str = Depends(oauth2_scheme)) -> User:
-    try:
-        payload = decode_access_token(token)
-        user_id: int = int(payload.get("sub"))
-    except JWTError:
-        raise HTTPException(status_code=401, detail="Invalid token")
-
-    user = session.get(User, user_id)
-    if not user:
-        raise HTTPException(status_code=404, detail="User not found")
-    return user
-
-@router.get("/me", response_model=UserRead)
-def read_me(current_user: User = Depends(get_current_user)):
-    return current_user
