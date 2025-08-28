@@ -13,6 +13,7 @@ class UserCreate(SQLModel):
         unique=True
     )
     email : EmailStr = Field(unique=True)
+    password : str
 
 class UserUpdate(UserCreate):
     ...
@@ -21,4 +22,9 @@ class UserRead(UserCreate):
     id : int
     is_staff : bool
     is_admin : bool
+    is_active : bool
+
+class UserLogin(SQLModel):
+    username : str
+    password : str
 
